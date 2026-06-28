@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Port Douglas Family Holiday · June–July 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ocean: #1a6b7c;
+    --ocean-light: #2389a0;
+    --sand: #f5ede0;
+    --reef: #e8a84c;
+    --palm: #3d7a5a;
+    --sky: #d6eff5;
+    --dark: #1c2c2e;
+    --mid: #4a6568;
+    --light-line: rgba(26,107,124,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ocean);
+    color: white;
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 48px;
+    background: var(--sand);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--reef);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.04em;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* NAV */
+  .day-nav {
+    background: white;
+    border-bottom: 1px solid var(--light-line);
+    padding: 0 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .day-nav-inner {
+    display: inline-flex;
+    gap: 0;
+    min-width: 100%;
+  }
+  .day-nav a {
+    display: inline-block;
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mid);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .day-nav a:hover {
+    color: var(--ocean);
+    border-bottom-color: var(--ocean-light);
+  }
+
+  /* TIPS BANNER */
+  .tips-banner {
+    background: var(--palm);
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 300px;
+  }
+  .tip-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .tip-item strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .tip-item span { opacity: 0.85; line-height: 1.45; }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    scroll-margin-top: 60px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: stretch;
+    background: var(--ocean);
+    color: white;
+  }
+  .day-date-block {
+    background: var(--reef);
+    color: var(--dark);
+    padding: 14px 18px;
+    text-align: center;
+    min-width: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .day-date-block .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .day-date-block .day-month {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    opacity: 0.8;
+  }
+  .day-title-block {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .day-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 3px;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* ACTIVITIES */
+  .day-body { padding: 0; }
+
+  .activity {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--light-line);
+  }
+  .activity:last-child { border-bottom: none; }
+
+  .activity-time {
+    background: var(--sky);
+    color: var(--ocean);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    padding: 16px 10px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(26,107,124,0.1);
+  }
+
+  .activity-content {
+    padding: 16px 18px;
+    flex: 1;
+  }
+  .activity-content p {
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  .activity-content p + p { margin-top: 6px; }
+
+  /* LINKS */
+  a {
+    color: var(--ocean-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(35,137,160,0.3);
+    transition: color 0.12s, border-color 0.12s;
+  }
+  a:hover {
+    color: var(--ocean);
+    border-bottom-color: var(--ocean);
+  }
+  .activity-content a {
+    font-weight: 500;
+  }
+
+  /* HIGHLIGHT TAG */
+  .highlight-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(232,168,76,0.15);
+    color: #8a5c0a;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    margin-bottom: 6px;
+    border: none;
+  }
+
+  /* NOTE BOX */
+  .note-box {
+    background: rgba(61,122,90,0.07);
+    border-left: 3px solid var(--palm);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #2d5040;
+  }
+
+  /* ARRIVAL CARD */
+  .arrival-banner {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--palm) 100%);
+    border-radius: 12px;
+    padding: 20px 22px;
+    color: white;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .arrival-icon { font-size: 2.4rem; }
+  .arrival-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .arrival-text p { font-size: 13px; opacity: 0.85; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 40px 16px 44px; }
+    .tips-banner { flex-direction: column; align-items: center; }
+    .activity-time {
+      font-size: 9px;
+      padding: 12px 8px;
+      min-width: 30px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-eyebrow">Family Holiday · Tropical North Queensland</div>
+  <h1>Port Douglas<br><em style="font-style:italic; font-weight:400; font-size:0.75em; opacity:0.85">9 days with the kids</em></h1>
+  <div class="hero-sub">29 June – 8 July 2026</div>
+  <div class="hero-badges">
+    <span class="badge">🧒 Ages 3, 5 &amp; 7</span>
+    <span class="badge">🪸 Low Isles Reef</span>
+    <span class="badge">🐊 Croc Spotting</span>
+    <span class="badge">🌴 Daintree</span>
+  </div>
+</header>
+
+<nav class="day-nav" aria-label="Jump to day">
+  <div class="day-nav-inner">
+    <a href="#arrive">Arrive</a>
+    <a href="#tue30">Tue 30</a>
+    <a href="#wed1">Wed 1</a>
+    <a href="#thu2">Thu 2</a>
+    <a href="#fri3">Fri 3</a>
+    <a href="#sat4">Sat 4</a>
+    <a href="#sun5">Sun 5</a>
+    <a href="#mon6">Mon 6</a>
+    <a href="#tue7">Tue 7</a>
+    <a href="#wed8">Wed 8</a>
+  </div>
+</nav>
+
+<div class="tips-banner">
+  <div class="tip-item">
+    <span class="tip-icon">🌊</span>
+    <div>
+      <strong>No stingers!</strong>
+      <span>June/July is outside marine stinger season — no stinger suits needed for ocean swimming.</span>
+    </div>
+  </div>
+  <div class="tip-item">
+    <span class="tip-icon">🛒</span>
+    <div>
+      <strong>Toddler-friendly</strong>
+      <span>Every activity here works with a holiday stroller. Bring a carrier for non-boardwalk sections of Mossman Gorge.</span>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ARRIVAL -->
+  <div id="arrive" class="arrival-banner" style="scroll-margin-top:60px">
+    <div class="arrival-icon">✈️</div>
+    <div class="arrival-text">
+      <h3>Monday 29 June — Arrival Day</h3>
+      <p>Jetstar JQ944 into <a href="https://www.google.com/search?q=Cairns+Airport" style="color:rgba(255,255,255,0.9); border-color:rgba(255,255,255,0.4)">Cairns Airport</a>. Collect bike bag, transfer to Port Douglas (~70 min drive). Settle in — big days start tomorrow.</p>
+    </div>
+  </div>
+
+  <!-- TUESDAY 30 JUNE -->
+  <article id="tue30" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">30</div>
+        <div class="day-month">June</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Tuesday</div>
+        <div class="day-title">Arrival & Beach Settling</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <p>Check into accommodation then head straight to the northern end of <a href="https://www.google.com/search?kgmid=/g/11f57m1bcz">Four Mile Beach</a>. Let the kids stretch their legs, dig in the sand, and dip their toes in the calm water.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Walk to <strong>Rex Smeal Park</strong>. The huge fig trees and playground are perfect for burning off leftover travel energy.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Dinner</div>
+        <div class="activity-content">
+          <p>Easy family dinner at <a href="https://www.google.com/search?kgmid=/g/11b6qb1tq7">Port Douglas Surf Club</a> — affordable kids' meals and beachfront views. Hard to beat.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- WEDNESDAY 1 JULY -->
+  <article id="wed1" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">1</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Wednesday</div>
+        <div class="day-title">Wildlife Habitat & Cane Toad Races</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <div class="highlight-tag">⭐ Book ahead</div>
+          <p>Visit <a href="https://www.google.com/search?kgmid=/g/1tfcc99f">Wildlife Habitat Port Douglas</a>. Try to book <strong>Breakfast with the Birds</strong> or explore the open-air boardwalks. The 7 and 5-year-olds can hand-feed kangaroos and see koalas up close — all paths are stroller-friendly for the 3-year-old.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Back to the hotel: nap time for the toddler, pool splash time for the big kids. A proper recharge mid-trip.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Evening</div>
+        <div class="activity-content">
+          <div class="highlight-tag">🐸 Don't miss</div>
+          <p><a href="https://www.google.com/search?kgmid=/g/1w0j49lm">Iron Bar</a> on Macrossan Street for their famous nightly <strong>cane toad races</strong>. Loud, quirky, and absolutely entertaining for young kids.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- THURSDAY 2 JULY -->
+  <article id="thu2" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">2</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Thursday</div>
+        <div class="day-title">Crocodile River Cruise</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <div class="highlight-tag">⭐ Book ahead</div>
+          <p>Board the <a href="https://www.google.com/search?kgmid=/g/11cm0lgvly">Lady Douglas</a> for a calm 1.5-hour river cruise through the mangroves. Best way to spot wild crocodiles with a 3-year-old — the boat is stable, fully enclosed, and plenty of room to move around.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Stroll down Macrossan Street and stop at <a href="https://www.google.com/search?kgmid=/g/11fxw8ns1s">Capannina Ice Cream</a> for locally flavoured gelato. Well-earned reward for a successful morning of croc spotting.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FRIDAY 3 JULY -->
+  <article id="fri3" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">3</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Friday</div>
+        <div class="day-title">Mossman Gorge Ancient Rainforest</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <p>Drive 20 min north to <a href="https://www.google.com/search?kgmid=/g/1jky4cvl2">Mossman Gorge Cultural Centre</a>. Take the easy stroller-accessible elevated boardwalk through the rainforest canopy. The 7 and 5-year-olds will love the suspension bridge — and there are crystal-clear shallow rock pools if the weather is warm.</p>
+          <div class="note-box">💧 Rock pool dip is weather dependent — pack swimmers just in case.</div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Return to Port Douglas for a quiet afternoon. Resort pool or let the kids loose at the play train in <a href="https://www.google.com/search?kgmid=/g/11w82v9xbs">Bruno Riedweg Memorial Park</a>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SATURDAY 4 JULY -->
+  <article id="sat4" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">4</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Saturday</div>
+        <div class="day-title">Mossman Markets & Sandcastles</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <p>Drive back towards Mossman for the <strong>Mossman Saturday Market</strong> under the shade of giant raintrees. Grab fresh tropical fruits — mangoes, bananas — for the kids to snack on.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Return to Port Douglas. Relaxed couple of hours building sandcastles at <a href="https://www.google.com/search?kgmid=/g/11f57m1bcz">Four Mile Beach</a>. No agenda, just beach time.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SUNDAY 5 JULY -->
+  <article id="sun5" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">5</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Sunday</div>
+        <div class="day-title">Sunday Markets & Sunset Sail</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <p>Explore the vibrant <a href="https://www.visitportdouglasdaintree.com/kid-friendly">Port Douglas Sunday Markets</a> at Anzac Park. Local crafts, food trucks, and toy stalls — look out for wooden toy makers and bubble performers.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Late Arvo</div>
+        <div class="activity-content">
+          <div class="highlight-tag">⭐ Book ahead</div>
+          <p>Family-friendly <strong>sunset catamaran sail</strong>. A calm 1.5-hour cruise around the inlet watching the sun set over the mountains — no ocean swells, kids welcome on board.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MONDAY 6 JULY -->
+  <article id="mon6" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block" style="background: var(--ocean); color: white;">
+        <div class="day-num">6</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Monday · Big Day</div>
+        <div class="day-title">Low Isles Reef Exploration</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">All Day</div>
+        <div class="activity-content">
+          <div class="highlight-tag">🪸 Don't miss — book well ahead</div>
+          <p>Your Great Barrier Reef day! Book a trip to the <a href="https://www.google.com/search?kgmid=/g/11j614gwhy">Low Isles</a> via an operator like <strong>Sailaway Reef Cruises</strong>. Unlike the outer reef pontoons (long rough ride), the Low Isles is a protected coral cay.</p>
+          <div class="note-box">🐢 Your 3-year-old can safely splash in wave-free shallows while the 5 and 7-year-olds snorkel right off the sand to see sea turtles and colourful fish. Glass-bottom boat takes you directly onto the island's beach.</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- TUESDAY 7 JULY -->
+  <article id="tue7" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block">
+        <div class="day-num">7</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Tuesday</div>
+        <div class="day-title">Hartley's Crocodile Adventures</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <p>Drive 25 min south along the scenic Captain Cook Highway to <a href="https://www.google.com/search?kgmid=/g/11f3w758yx">Hartley's Crocodile Adventures</a>. Watch thrilling croc-feeding shows from safe viewing platforms and take the included boat cruise through the crocodile-infested lagoon.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Back to accommodation for a final afternoon of packing and a farewell swim in the pool.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- WEDNESDAY 8 JULY -->
+  <article id="wed8" class="day-card">
+    <div class="day-header">
+      <div class="day-date-block" style="background: var(--mid);">
+        <div class="day-num">8</div>
+        <div class="day-month">July</div>
+      </div>
+      <div class="day-title-block">
+        <div class="day-label">Wednesday · Departure</div>
+        <div class="day-title">Souvenirs & Cairns Airport</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-time">Morning</div>
+        <div class="activity-content">
+          <p>Final walk down Macrossan Street for last-minute souvenirs. Let the kids pick out a treat before you head off.</p>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">Afternoon</div>
+        <div class="activity-content">
+          <p>Check out of accommodation. Head to <a href="https://www.google.com/search?kgmid=/m/01r9kt">Cairns Airport</a> for your flight home. 🛫</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+</body>
+</html>
